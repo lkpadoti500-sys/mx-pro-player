@@ -2,21 +2,19 @@
 
 Professional Android video player built with **Flutter**, **AndroidX Media3 ExoPlayer 1.9.0**, **Jellyfin FFmpeg Audio Decoder**, and **FFmpeg / libmpv (`media_kit`)** fallback.
 
-## Direct APK Downloads (v1.0.3 — MX Pro Player UI Redesign)
+## Direct APK Downloads (v1.1.0 — Instant Playback, Folders-Only Home & Per-Video Settings)
 
-- **[Download ARM64 APK v1.0.3 (`41.1 MB`) — Recommended for modern Android phones](https://github.com/lkpadoti500-sys/mx-pro-player/raw/main/apk/MX-Pro-Player-v1.0.3-arm64-v8a.apk)**
-- **[Download ARMv7 APK v1.0.3 (`38.2 MB`) — For older 32-bit Android phones](https://github.com/lkpadoti500-sys/mx-pro-player/raw/main/apk/MX-Pro-Player-v1.0.3-armeabi-v7a.apk)**
+- **[Download ARM64 APK v1.1.0 (`41.1 MB`) — Recommended for modern Android phones](https://github.com/lkpadoti500-sys/mx-pro-player/raw/main/apk/MX-Pro-Player-v1.1.0-arm64-v8a.apk)**
+- **[Download ARMv7 APK v1.1.0 (`38.2 MB`) — For older 32-bit Android phones](https://github.com/lkpadoti500-sys/mx-pro-player/raw/main/apk/MX-Pro-Player-v1.1.0-armeabi-v7a.apk)**
 
-### What's New in v1.0.3
-- **Redesigned Player Screen matching MX Pro layout:**
-  - **Top toolbar:** Back, filename, Audio Track (`♪`), Subtitles, Decoder badge (`HW` / `HW+` / `SW` / `FF`), More menu (`⋮`)
-  - **Quick Tools Strip (12 real working tools):** Night Mode (warm dim overlay), Customise Items (persisted visibility dialog), Shuffle, Loop (Off / Loop 1 / Loop All), Mute (restores previous volume), Sleep Timer, **A - B Repeat** (real segment loop with bar markers), **Equalizer** (real Android `AudioEffect.Equalizer` bands + presets), Speed (`1X` → Custom `0.10x–4.00x`), Screenshot (with red dot indicator), Background Play, Screen Rotation
-  - **Clean unobstructed video center:** Tap anywhere on screen to reliably **show or hide** player controls (`HitTestBehavior.opaque` + pass-through center area)
-  - **Bottom progress bar:** Flat bordered **15dp** seek bar with buffered fill, A-B markers, drag thumbnail preview, and tap-to-toggle remaining/total time (`-1:37:52`)
-  - **Bottom transport row:** Lock (left) | Prev / Play-Pause / Next (center) | Aspect Ratio / PiP (right)
-
-### Previous Updates
-- **v1.0.2:** New MX-style circular blue launcher logo, fixed background audio leak on closing player, exit/tab/intent/cache/controller bug fixes
-- **v1.0.1:** Crash-proof `TextureView` rendering, safe `startForeground` handling, default Landscape playback, pinch-to-zoom (`50%–400%`)
+### What's New in v1.1.0
+- **Clean Folders-Only Home Screen:** Bottom navigation bar completely removed — shows only modern rounded **Folder Cards** (16:9 thumbnail, count, size, duration, watched count) + top overflow menu for Playlists, History, Favorites, Private Folder, Codec Report & Settings
+- **Floating Resume Pill Button:** Bottom-right one-tap **RESUME** button immediately plays the most recently watched video from its exact saved runtime
+- **Per-Video Watch Runtime & Auto-Resume:** Runtime saved every 2 seconds (plus on pause, seek, background, and exit); folder lists show progress bar & `Watched MM:SS (%)` badge
+- **Isolated Per-Video Settings (`video_settings` SQLite table):** Speed, decoder, aspect ratio, zoom, mirror flip, orientation, brightness, night mode, frame-exact seek, audio delay, and subtitle style/color/outline/delay are remembered **per video only** and never bleed into other videos
+- **Custom Subtitle Styling:** **17 rich text colors**, **Outline Thickness slider (`0.0–8.0dp`)** powered by custom Kotlin `MxOutlinedSubtitleView` canvas rendering, plus live preview box inside the Subtitle sheet
+- **Instant Startup & Smooth Fast-Forward:** Removed blocking `inspectMedia()` pre-load delay; tuned Media3 `LoadControl` (`150ms` start / `30s` forward / `15s` back-buffer) & `libmpv` cache (`64MiB` / `32MiB` back-buffer) with default keyframe-fast seek + optional **Frame-Exact Seeking** toggle
+- **Expanded 3-Dot Player Settings:** Mirror/Flip horizontally, Brightness slider, Night Mode, Frame-Exact Seeking, Skip Intro (`+85s`), Skip Duration picker, Restart from Beginning, Reset This Video's Settings, Equalizer, Decoder, Subtitles, Audio, Speed, Orientation, Sleep Timer, PiP, Screenshot, Background Play, and Video & Codec Info
+- **Modern AMOLED Obsidian Theme:** Refined `#000000` / `#14141A` cards, hairline borders, rounded buttons & chips
 
 > **Note:** Both APKs are signed with the debug keystore for sideloading/testing. Configure your own release signing key and review GPL v3.0 licensing obligations (see `CODEC_AND_LICENSE_NOTES.md`) before publishing to an app store.
